@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STMS Resource Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+  try { var t = localStorage.getItem('stms-theme'); if (t === 'day' || t === 'night') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <div class="plate" aria-hidden="true">STMS</div>
+      <div>
+        <h1>Resource Manager</h1>
+        <p class="sub">How the station's operating system handles memory, files and the disk</p>
+      </div>
+    </div>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="night" aria-pressed="true">Night</button>
+      <button type="button" data-theme-set="day" aria-pressed="false">Day</button>
+    </div>
+  </header>
+  <div class="lane" aria-hidden="true"></div>
+
+  <nav class="gantry" role="tablist" aria-label="Simulator sections">
+    <button class="tab" role="tab" id="t-memory"  data-tab="memory"  aria-controls="tab-memory">Memory</button>
+    <button class="tab" role="tab" id="t-paging"  data-tab="paging"  aria-controls="tab-paging">Paging</button>
+    <button class="tab" role="tab" id="t-files"   data-tab="files"   aria-controls="tab-files">Files</button>
+    <button class="tab" role="tab" id="t-disk"    data-tab="disk"    aria-controls="tab-disk">Disk</button>
+    <button class="tab" role="tab" id="t-summary" data-tab="summary" aria-controls="tab-summary">Summary</button>
+    <button class="tab" role="tab" id="t-data"    data-tab="data"    aria-controls="tab-data">Input data</button>
+  </nav>
+
+  <main>
+    <div id="status" class="status" role="status">Starting the simulation...</div>
+    <section class="view" id="tab-memory"  role="tabpanel" aria-labelledby="t-memory"  hidden></section>
+    <section class="view" id="tab-paging"  role="tabpanel" aria-labelledby="t-paging"  hidden></section>
+    <section class="view" id="tab-files"   role="tabpanel" aria-labelledby="t-files"   hidden></section>
+    <section class="view" id="tab-disk"    role="tabpanel" aria-labelledby="t-disk"    hidden></section>
+    <section class="view" id="tab-summary" role="tabpanel" aria-labelledby="t-summary" hidden></section>
+    <section class="view" id="tab-data"    role="tabpanel" aria-labelledby="t-data"    hidden></section>
+  </main>
+</div>
+<script src="/app.js"></script>
+<script src="/anim.js"></script>
+</body>
+</html>
